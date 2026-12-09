@@ -26,5 +26,3 @@ function setupContainer(container) {
 
 const containers = document.querySelectorAll('.selection');
 containers.forEach(setupContainer);
-
-

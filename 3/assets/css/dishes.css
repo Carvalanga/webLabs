@@ -54,6 +54,11 @@ form {
     margin: 0 auto;
 }
 
+form:has(input[name="delivery"][value="asap"]:checked) .time-input,
+form:has(input[name="delivery"][value="asap"]:checked) .time-label {
+    display: none;
+}
+
 main .makeOrder {
     max-width: 300px;
     margin: 0 auto;
