@@ -17,6 +17,7 @@
         <nav class="nav">
             <a href="index.html">О компании</a>
             <a class="active" href="createLunch.html">Собрать ланч</a>
+            <a href="checkout.html">Оформить заказ</a>
             <a href="#contacts">Контакты</a>
         </nav>
     </header>
@@ -159,69 +160,13 @@
             <div class="selection" data-category="dessert"></div>
         </section>
 
-        <h1 class="makeOrder">Сделать заказ</h1>
-
-        <form action="https://httpbin.org/post" method="post">
-            <div class="order">
-                <h2>Ваш заказ</h2>
-
-                <div id="orderList"><b>Ничего не выбрано</b></div>
-                <div id="totalPrice"></div>
-
-                <input type="hidden" name="soup"  id="input-soup">
-                <input type="hidden" name="main"  id="input-main">
-                <input type="hidden" name="salad" id="input-salad">
-                <input type="hidden" name="drink" id="input-drink">
-                <input type="hidden" name="dessert" id="input-dessert">
-                <input type="hidden" name="total" id="input-total"  required>
-
-                <label>Комментарий к заказу</label>
-                <textarea placeholder="Комментарий" name="comment" rows="4" cols="50"></textarea>
+        <div class="orderPanel" id="orderPanel" hidden>
+            <div class="orderPanelInfo">
+                <p class="orderPanelTotal" id="panelTotal">Стоимость заказа: 0₽</p>
+                <p class="orderPanelHint" id="panelHint" hidden></p>
             </div>
-
-
-
-            <div class="clientData">
-                <h2>Ваши данные</h2>
-
-                <label>Имя</label>
-                <input type="text" name="name" required>
-
-                <label>Email</label>
-                <input type="email" name="email" required>
-
-                <label>
-                    <input type="checkbox" name="ad">
-                    Получать информацию о скидках и акциях
-                </label>
-
-                <label>Номер телефона</label>
-                <input type="tel" name="tel" required>
-
-                <label>Адрес доставки</label>
-                <input type="text" name="address" required>
-
-                <fieldset>
-                    <legend>Время доставки:</legend>
-
-                    <label>
-                        <input type="radio" name="delivery" value="asap" checked required>
-                        Как можно скорее
-                    </label>
-
-                    <label>
-                        <input type="radio" name="delivery" value="exact" required>
-                        К указанному времени
-                    </label>
-                </fieldset>
-
-                <label>Укажите время доставки</label>
-                <input type="time" name="time">
-            </div>
-
-            <button type="submit">Отправить</button>
-            <button type="reset">Сбросить</button>
-        </form>
+            <a class="orderPanelLink" id="checkoutLink" href="checkout.html">Перейти к оформлению</a>
+        </div>
     </main>
 
     <footer class="footer" id="contacts">
@@ -231,8 +176,11 @@
         <p>2025 Бизнес-ланчи Москва. Все права защищены.</p>
     </footer>
 
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/order.js"></script>
+    <script src="assets/js/notification.js"></script>
     <script src="assets/js/dishes.js"></script>
     <script src="assets/js/renderCard.js"></script>
-    <script src="assets/js/form.js"></script>
+    <script src="assets/js/lunchPage.js"></script>
 </body>
 </html>

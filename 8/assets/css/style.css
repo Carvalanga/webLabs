@@ -4,6 +4,12 @@
     padding: 0;
 }
 
+/* Элементы, скрытые атрибутом hidden, не должны показываться,
+   даже если у них задан свой display (например, у сетки карточек). */
+[hidden] {
+    display: none !important;
+}
+
 .header .nav .active {
     color: tomato;
 }

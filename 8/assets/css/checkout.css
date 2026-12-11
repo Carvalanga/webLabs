@@ -1,0 +1,181 @@
+/* Стили страницы «Оформить заказ». */
+
+.checkoutTitle {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Текст, который показывается, если в заказе нет ни одного блюда. */
+.emptyOrder {
+    font-size: 18px;
+    text-align: center;
+    color: #555;
+}
+
+.emptyOrder a {
+    color: tomato;
+    font-weight: 500;
+}
+
+.emptyOrder[hidden] {
+    display: none;
+}
+
+/* В составе заказа карточки не добавляют блюда, поэтому курсор обычный. */
+#orderDishes .dish {
+    cursor: default;
+}
+
+#orderDishes .dish:hover {
+    border: none;
+}
+
+#orderForm {
+    row-gap: 8px;
+}
+
+#orderForm h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+/* Пункты списка «Ваш заказ». */
+.orderItem {
+    margin-bottom: 15px;
+}
+
+.orderItemTitle {
+    font-size: 16px;
+    font-weight: 700;
+    color: #222;
+}
+
+.orderItemValue {
+    font-size: 16px;
+    color: #333;
+}
+
+.orderItemEmpty {
+    color: #999;
+    font-style: italic;
+}
+
+.orderTotal {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+}
+
+/* Пояснения под полями формы. */
+.fieldNote {
+    margin-top: 5px;
+    font-size: 14px;
+    font-style: italic;
+    color: #777;
+}
+
+#orderForm fieldset {
+    border: none;
+    margin-top: 10px;
+}
+
+#orderForm legend {
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+#orderForm fieldset label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+#orderForm fieldset input {
+    width: auto;
+}
+
+#orderForm .checkboxLabel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#orderForm .checkboxLabel input {
+    width: auto;
+}
+
+/* Поля ввода. */
+.clientData input[type="text"],
+.clientData input[type="email"],
+.clientData input[type="tel"],
+.clientData input[type="time"],
+.order textarea {
+    font-family: inherit;
+    font-size: 16px;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background-color: #fff;
+}
+
+.clientData input:focus,
+.order textarea:focus {
+    outline: 2px solid tomato;
+    border-color: tomato;
+}
+
+.clientData input:disabled {
+    background-color: #f1eee9;
+    color: #999;
+}
+
+.order textarea {
+    resize: vertical;
+}
+
+.formButtons {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.formButtons button {
+    font-family: inherit;
+    font-size: 16px;
+    padding: 10px 30px;
+    border: 1px solid tomato;
+    border-radius: 10px;
+    background-color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.formButtons button:hover {
+    background-color: tomato;
+    color: #fff;
+}
+
+.formButtons button[type="submit"] {
+    background-color: tomato;
+    color: #fff;
+}
+
+.formButtons button[type="submit"]:hover {
+    background-color: #e0553a;
+}
+
+.formButtons button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+@media (max-width: 800px) {
+    .formButtons {
+        grid-column: auto;
+    }
+}

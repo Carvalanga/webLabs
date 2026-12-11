@@ -55,30 +55,25 @@ function syncHiddenInputs() {
 }
 
 document.addEventListener('click', (event) => {
-    if(!event.target.classList.contains('dishButton')) return;
+    if (!event.target.classList.contains('dishButton')) return;
 
-    const card     = event.target.closest(".dish")
+    const button   = event.target;
+    const card     = button.closest('.dish');
     const keyword  = card.dataset.dish;
     const category = card.dataset.category;
 
     const dish = dishes.find(d => d.keyword === keyword);
-
     order[category] = dish;
+
+    const container = card.closest('.selection');
+    container.querySelectorAll('.dishButton').forEach(btn => {
+        btn.classList.remove('selected');
+        btn.textContent = 'Добавить';
+    });
+
+    button.classList.add('selected');
+    button.textContent = 'Выбрано';
 
     updateOrder();
     syncHiddenInputs();
-});
-
-document.querySelector('form').addEventListener('submit', (e) => {
-  if (!order.soup || !order.main || !order.drink) {
-    e.preventDefault();
-
-    const missing = [];
-    if (!order.soup)  missing.push('суп');
-    if (!order.main)  missing.push('главное блюдо');
-    if (!order.drink) missing.push('напиток');
-
-    alert('Выберите: ' + missing.join(', '));
-    return;
-  }
 });

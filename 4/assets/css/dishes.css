@@ -65,6 +65,12 @@ main .makeOrder {
     flex-direction: column;
 }
 
+.dishButton.selected {
+    background-color: #f39c12;
+    color: #fff;
+    border-color: #f39c12;
+}
+
 @media (max-width: 800px) {
     .selection {
         display: grid;
