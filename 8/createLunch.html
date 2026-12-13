@@ -159,15 +159,14 @@
             </div>
             <div class="selection" data-category="dessert"></div>
         </section>
-
-        <div class="orderPanel" id="orderPanel" hidden>
-            <div class="orderPanelInfo">
-                <p class="orderPanelTotal" id="panelTotal">Стоимость заказа: 0₽</p>
-                <p class="orderPanelHint" id="panelHint" hidden></p>
-            </div>
-            <a class="orderPanelLink" id="checkoutLink" href="checkout.html">Перейти к оформлению</a>
-        </div>
     </main>
+
+    <div id="stickyPanel" class="stickyPanel" hidden>
+        <div class="stickyContent">
+            <span>Стоимость заказа: <b class="totalPrice">0р</b></span>
+            <a class="checkoutLink disabled" href="#" aria-disabled="true">Перейти к оформлению</a>
+        </div>
+    </div>
 
     <footer class="footer" id="contacts">
         <p>Телефон: <a href="tel:+77777777777">+77777777777</a></p>
@@ -176,11 +175,9 @@
         <p>2025 Бизнес-ланчи Москва. Все права защищены.</p>
     </footer>
 
-    <script src="assets/js/config.js"></script>
-    <script src="assets/js/order.js"></script>
-    <script src="assets/js/notification.js"></script>
+    <script src="assets/js/storage.js"></script>
     <script src="assets/js/dishes.js"></script>
     <script src="assets/js/renderCard.js"></script>
-    <script src="assets/js/lunchPage.js"></script>
+    <script src="assets/js/form.js"></script>
 </body>
 </html>

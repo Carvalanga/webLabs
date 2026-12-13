@@ -3,15 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Оформить заказ — Бизнес-ланчи Москва</title>
+    <title>Оформление заказа — Бизнес-ланчи Москва</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/dishes.css">
-    <link rel="stylesheet" href="assets/css/checkout.css">
 </head>
-
 <body>
     <header class="header">
         <h1 class="mainHeader">Бизнес-ланчи Москва</h1>
@@ -26,73 +24,59 @@
     <main class="main">
         <section class="section">
             <h2>Состав заказа</h2>
-
-            <div class="selection" id="orderDishes"></div>
-
-            <p class="emptyOrder" id="emptyOrder">
-                Ничего не выбрано. Чтобы добавить блюда в заказ, перейдите на страницу
-                <a href="createLunch.html">Собрать ланч</a>.
-            </p>
+            <div id="orderComposition"></div>
         </section>
 
         <section class="section">
-            <h2 class="checkoutTitle">Оформление заказа</h2>
-
-            <form id="orderForm">
+            <h2>Оформление заказа</h2>
+            <form id="checkoutForm" novalidate>
                 <div class="order">
                     <h3>Ваш заказ</h3>
+                    <div id="orderList"><b>Ничего не выбрано</b></div>
+                    <div id="totalPrice"></div>
 
-                    <div id="orderList"></div>
-
-                    <label for="comment">Комментарии к заказу</label>
-                    <textarea id="comment" name="comment" rows="4"></textarea>
+                    <label>Комментарий к заказу</label>
+                    <textarea placeholder="Комментарий" name="comment" rows="4" cols="50"></textarea>
                 </div>
 
                 <div class="clientData">
                     <h3>Ваши данные</h3>
 
-                    <label for="fullName">Имя</label>
-                    <input type="text" id="fullName" name="full_name" required>
+                    <label>Имя</label>
+                    <input type="text" name="full_name" required>
 
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required>
+                    <label>Email</label>
+                    <input type="email" name="email" required>
 
-                    <label class="checkboxLabel" for="subscribe">
-                        <input type="checkbox" id="subscribe" name="subscribe" value="1" checked>
+                    <label>
+                        <input type="checkbox" name="subscribe" value="1">
                         Получать информацию о скидках и акциях
                     </label>
 
-                    <label for="phone">Номер телефона</label>
-                    <input type="tel" id="phone" name="phone" required>
+                    <label>Номер телефона</label>
+                    <input type="tel" name="phone" required>
 
-                    <label for="address">Адрес доставки</label>
-                    <input type="text" id="address" name="delivery_address" required>
-                    <p class="fieldNote">Доставка осуществляется только по Москве</p>
+                    <label>Адрес доставки</label>
+                    <input type="text" name="delivery_address" required>
 
                     <fieldset>
                         <legend>Время доставки:</legend>
-
                         <label>
                             <input type="radio" name="delivery_type" value="now" checked>
                             Как можно скорее
                         </label>
-
                         <label>
                             <input type="radio" name="delivery_type" value="by_time">
                             К указанному времени
                         </label>
                     </fieldset>
 
-                    <label for="deliveryTime">Укажите время доставки</label>
-                    <input type="time" id="deliveryTime" name="delivery_time"
-                           min="07:00" max="23:00" step="300" disabled>
-                    <p class="fieldNote">Доступное время доставки с 7:00 до 23:00</p>
+                    <label>Укажите время доставки</label>
+                    <input type="time" name="delivery_time" min="07:00" max="23:00">
                 </div>
 
-                <div class="formButtons">
-                    <button type="reset">Сбросить</button>
-                    <button type="submit">Отправить</button>
-                </div>
+                <button type="submit">Отправить</button>
+                <button type="reset">Сбросить</button>
             </form>
         </section>
     </main>
@@ -104,12 +88,9 @@
         <p>2025 Бизнес-ланчи Москва. Все права защищены.</p>
     </footer>
 
-    <script src="assets/js/config.js"></script>
-    <script src="assets/js/order.js"></script>
-    <script src="assets/js/notification.js"></script>
+    <script src="assets/js/storage.js"></script>
     <script src="assets/js/dishes.js"></script>
     <script src="assets/js/renderCard.js"></script>
-    <script src="assets/js/form.js"></script>
-    <script src="assets/js/checkoutPage.js"></script>
+    <script src="assets/js/checkout.js"></script>
 </body>
 </html>
