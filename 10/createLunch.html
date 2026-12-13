@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бизнес-ланчи в Москве — доставка</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dishes.css">
+</head>
+
+<body>
+    <header class="header">
+        <h1 class="mainHeader">Бизнес-ланчи Москва</h1>
+        <nav class="nav">
+            <a href="index.html">О компании</a>
+            <a href="createLunch.html">Собрать ланч</a>
+            <a href="checkout.html">Оформить заказ</a>
+            <a href="orders.html">Заказы</a> <!-- Добавлено -->
+            <a href="#contacts">Контакты</a>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section class="section">
+            <h2>Доступные варианты ланча</h2>
+            <div class="combos">
+                <div class="combo">
+                    <div class="comboDish">
+                        <img src="assets/img/icons/soup.png" alt="Суп">
+                        <p class="comboCaption">Суп</p>
+                    </div>
+                    <div class="comboDish">
+                        <img src="assets/img/icons/main.png" alt="Главное блюдо">
+                        <p class="comboCaption">Главное блюдо</p>
+                    </div>
+                    <div class="comboDish">
+                        <img src="assets/img/icons/salad.png" alt="Салат">
+                        <p class="comboCaption">Салат</p>
+                    </div>
+                    <div class="comboDish">
+                        <img src="assets/img/icons/drink.png" alt="Напиток">
+                        <p class="comboCaption">Напиток</p>
+                    </div>
+                </div>
+
+                <div class="combo">
+                    <div class="comboDish">
+                        <img src="assets/img/icons/soup.png" alt="Суп">
+                        <p class="comboCaption">Суп</p>
+                    </div>
+                    <div class="comboDish">
+                        <img src="assets/img/icons/main.png" alt="Главное блюдо">
+                        <p class="comboCaption">Главное блюдо</p>
+                    </div>
+                    <div class="comboDish">
+                        <img src="assets/img/icons/drink.png" alt="Напиток">
+                        <p class="comboCaption">Напиток</p>
+                    </div>
+                </div>
+
+                <div class="combo">
+                    <div class="comboDish">
+                        <img src="assets/img/icons/soup.png" alt="Суп">
+                        <p class="comboCaption">Суп</p>
+                    </div>
+                    <div class="comboDish">
+                        <img src="assets/img/icons/salad.png" alt="Салат">
+                        <p class="comboCaption">Салат</p>
+                    </div>
+                    <div class="comboDish">
+                        <img src="assets/img/icons/drink.png" alt="Напиток">
+                        <p class="comboCaption">Напиток</p>
+                    </div>
+                </div>
+
+                <div class="combo">
+                    <div class="comboDish">
+                        <img src="assets/img/icons/main.png" alt="Главное блюдо">
+                        <p class="comboCaption">Главное блюдо</p>
+                    </div>
+                    <div class="comboDish">
+                        <img src="assets/img/icons/salad.png" alt="Салат">
+                        <p class="comboCaption">Салат</p>
+                    </div>
+                    <div class="comboDish">
+                        <img src="assets/img/icons/drink.png" alt="Напиток">
+                        <p class="comboCaption">Напиток</p>
+                    </div>
+                </div>
+
+                <div class="combo">
+                    <div class="comboDish">
+                        <img src="assets/img/icons/main.png" alt="Главное блюдо">
+                        <p class="comboCaption">Главное блюдо</p>
+                    </div>
+                    <div class="comboDish">
+                        <img src="assets/img/icons/drink.png" alt="Напиток">
+                        <p class="comboCaption">Напиток</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comboDessert">
+                <div class="comboDish">
+                    <img src="assets/img/icons/desert.png" alt="Десерт">
+                    <p class="comboCaption">Десерт</p>
+                    <p class="comboNote">Десерт можно добавить к любому ланчу</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Выберите суп</h2>
+            <div class="filters" data-category="soup">
+                <button type="button" class="filterButton" data-kind="fish">рыбный</button>
+                <button type="button" class="filterButton" data-kind="meat">мясной</button>
+                <button type="button" class="filterButton" data-kind="veg">вегетарианский</button>
+            </div>
+            <div class="selection" data-category="soup"></div>
+        </section>
+
+        <section class="section">
+            <h2>Выберите главное блюдо</h2>
+            <div class="filters" data-category="main">
+                <button type="button" class="filterButton" data-kind="fish">рыбное</button>
+                <button type="button" class="filterButton" data-kind="meat">мясное</button>
+                <button type="button" class="filterButton" data-kind="veg">вегетарианское</button>
+            </div>
+            <div class="selection" data-category="main"></div>
+        </section>
+
+        <section class="section">
+            <h2>Выберите салат или стартер</h2>
+            <div class="filters" data-category="salad">
+                <button type="button" class="filterButton" data-kind="fish">рыбный</button>
+                <button type="button" class="filterButton" data-kind="meat">мясной</button>
+                <button type="button" class="filterButton" data-kind="veg">вегетарианский</button>
+            </div>
+            <div class="selection" data-category="salad"></div>
+        </section>
+
+        <section class="section">
+            <h2>Выберите напиток</h2>
+            <div class="filters" data-category="drink">
+                <button type="button" class="filterButton" data-kind="cold">холодный</button>
+                <button type="button" class="filterButton" data-kind="hot">горячий</button>
+            </div>
+            <div class="selection" data-category="drink"></div>
+        </section>
+
+        <section class="section">
+            <h2>Выберите десерт</h2>
+            <div class="filters" data-category="dessert">
+                <button type="button" class="filterButton" data-kind="small">маленькая порция</button>
+                <button type="button" class="filterButton" data-kind="medium">средняя порция</button>
+                <button type="button" class="filterButton" data-kind="large">большая порция</button>
+            </div>
+            <div class="selection" data-category="dessert"></div>
+        </section>
+    </main>
+
+    <div id="stickyPanel" class="stickyPanel" hidden>
+        <div class="stickyContent">
+            <span>Стоимость заказа: <b class="totalPrice">0р</b></span>
+            <a class="checkoutLink disabled" href="#" aria-disabled="true">Перейти к оформлению</a>
+        </div>
+    </div>
+
+    <footer class="footer" id="contacts">
+        <p>Телефон: <a href="tel:+77777777777">+77777777777</a></p>
+        <p>Email: <a href="mailto:info@lunch-moscow.ru">info@lunch-moscow.ru</a></p>
+        <p>Адрес: г. Москва, ул. Ланчевая, д. 1</p>
+        <p>2025 Бизнес-ланчи Москва. Все права защищены.</p>
+    </footer>
+
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/dishes.js"></script>
+    <script src="assets/js/renderCard.js"></script>
+    <script src="assets/js/form.js"></script>
+</body>
+</html>
