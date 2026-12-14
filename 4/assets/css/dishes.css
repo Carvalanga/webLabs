@@ -71,6 +71,11 @@ main .makeOrder {
     border-color: #f39c12;
 }
 
+form:has(input[name="delivery"][value="asap"]:checked) .time-input,
+form:has(input[name="delivery"][value="asap"]:checked) .time-label {
+    display: none;
+}
+
 @media (max-width: 800px) {
     .selection {
         display: grid;
