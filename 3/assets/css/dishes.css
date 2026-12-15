@@ -14,21 +14,21 @@
     cursor: pointer;
     filter: drop-shadow(17px 19px 24px rgba(0, 0, 0, 0.13));
     background-color: white;
+    border: 2px solid transparent;
+    box-sizing: border-box;
 }
 
 .dish:hover {
     border: 2px solid tomato;
 }
 
+.dish img,
 .section img {
     width: 100%;
     border-radius: 35px;
 }
 
-.section .price {
-    font-size: 20px;
-}
-
+.section .price,
 .section .dishName {
     font-size: 20px;
 }
@@ -40,18 +40,122 @@
 
 .section .dishButton {
     background-color: #f1eee9;
-    margin-top: auto;
-    padding: 10px 30px 10px 30px;
+    margin-top: 12px;
+    padding: 10px 30px;
     border-radius: 10px;
     cursor: pointer;
+    border: 1px solid transparent;
 }
 
+.section .dishButton:hover {
+    border-color: tomato;
+}
+
+.section .dishButton.selected {
+    background-color: tomato;
+    color: #fff;
+    font-weight: 700;
+}
+
+/* --- Форма --- */
 form {
     display: grid;
     grid-template-columns: 1fr 1fr;
     max-width: 900px;
     column-gap: 30px;
+    row-gap: 16px;
     margin: 0 auto;
+    align-items: start;
+}
+
+.order,
+.clientData {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+}
+
+.order h2,
+.clientData h2 {
+    font-size: 20px;
+    line-height: 1.25;
+    margin: 0 0 14px;
+}
+
+.order label,
+.clientData label {
+    display: block;
+    font-size: 15px;
+    font-weight: 500;
+    margin: 10px 0 0;
+}
+
+.order > label:first-of-type,
+.clientData > label:first-of-type {
+    margin-top: 0;
+}
+
+.clientData label:has(input[type="checkbox"]),
+.clientData label:has(input[type="radio"]) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+    margin: 10px 0 0;
+}
+
+select,
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="time"],
+textarea {
+    width: 100%;
+    max-width: 320px;
+    height: 42px;
+    margin: 0;
+    padding: 8px 10px;
+    font: inherit;
+    color: #222;
+    background: #fff;
+    border: 1px solid #888;
+    border-radius: 2px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+textarea {
+    height: auto;
+    min-height: 100px;
+    resize: vertical;
+}
+
+select:focus,
+input:focus,
+textarea:focus {
+    border-color: #2c3e50;
+    box-shadow: 0 0 0 2px rgba(44, 62, 80, 0.15);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: auto;
+    height: auto;
+    margin: 0;
+    accent-color: #2c3e50;
+}
+
+fieldset {
+    border: none;
+    padding: 0;
+    margin: 14px 0 0;
+}
+
+legend {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    padding: 0;
 }
 
 form:has(input[name="delivery"][value="asap"]:checked) .time-input,
@@ -59,15 +163,25 @@ form:has(input[name="delivery"][value="asap"]:checked) .time-label {
     display: none;
 }
 
+form > button {
+    grid-column: 2;
+    justify-self: start;
+    padding: 8px 22px;
+    font: inherit;
+    background: #fff;
+    border: 1px solid #444;
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+form > button:hover {
+    background: #f2f2f2;
+}
+
 main .makeOrder {
     max-width: 300px;
     margin: 0 auto;
     padding-bottom: 20px;
-}
-
-.order, .clientData {
-    display: grid;
-    flex-direction: column;
 }
 
 @media (max-width: 800px) {
@@ -92,6 +206,16 @@ main .makeOrder {
         display: grid;
         grid-template-columns: 1fr;
         gap: 10px;
+    }
+
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    .order,
+    .clientData,
+    form > button {
+        grid-column: 1;
     }
 
     .section h2 {
