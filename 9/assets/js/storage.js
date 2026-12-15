@@ -1,6 +1,5 @@
 const STORAGE_KEY = 'lunch_order';
 
-// Храним объект: { soup: id, main: id, salad: id, drink: id, dessert: id }
 function loadOrder() {
     try {
         return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
@@ -17,7 +16,6 @@ function clearOrder() {
     localStorage.removeItem(STORAGE_KEY);
 }
 
-// Установить блюдо в категорию (или удалить, если id === null)
 function setDishInOrder(category, id) {
     const order = loadOrder();
     if (id === null || id === undefined) {
@@ -36,21 +34,12 @@ function removeDishFromOrder(category) {
     return order;
 }
 
-// Проверка, что заказ соответствует одному из комбо
 function isOrderValid(order) {
     const has = c => !!order[c];
     const hasMain = has('main');
     const hasSoup = has('soup');
     const hasSalad = has('salad');
     const hasDrink = has('drink');
-
-    // Комбо (по ЛР6):
-    // 1. soup + main + salad + drink
-    // 2. soup + main + drink
-    // 3. soup + salad + drink
-    // 4. main + salad + drink
-    // 5. main + drink
-    // Десерт — опционально
 
     if (!hasDrink) return false;
 
@@ -63,7 +52,6 @@ function isOrderValid(order) {
     return false;
 }
 
-// Сообщение об ошибке состава заказа (аналогично ЛР6)
 function getOrderError(order) {
     const has = c => !!order[c];
     const hasMain = has('main');
@@ -85,7 +73,6 @@ function getOrderError(order) {
     return 'Выберите главное блюдо';
 }
 
-// Стоимость заказа
 function calcTotal(order) {
     let total = 0;
     Object.values(order).forEach(id => {

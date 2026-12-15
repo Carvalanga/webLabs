@@ -99,14 +99,12 @@ function setupForm() {
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
 
-        // Валидация состава заказа
         const err = getOrderError(currentOrder);
         if (err) {
             showNotification(err);
             return;
         }
 
-        // Валидация полей формы
         const fd = new FormData(form);
         const data = {
             full_name:        fd.get('full_name')?.trim(),
@@ -129,7 +127,6 @@ function setupForm() {
                 showNotification('Укажите время доставки');
                 return;
             }
-            // Проверка: время в диапазоне 07:00–23:00 и не раньше текущего
             const [h, m] = time.split(':').map(Number);
             const now = new Date();
             const nowMinutes = now.getHours() * 60 + now.getMinutes();
@@ -149,7 +146,6 @@ function setupForm() {
             data.delivery_time = time;
         }
 
-        // ID блюд
         if (currentOrder.soup)    data.soup_id        = currentOrder.soup;
         if (currentOrder.main)    data.main_course_id = currentOrder.main;
         if (currentOrder.salad)   data.salad_id       = currentOrder.salad;

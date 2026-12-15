@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', init);
 
 async function init() {
     try {
-        await loadDishes(); // Вызываем функцию из dishes.js
+        await loadDishes();
         await fetchOrders();
         renderOrders();
     } catch (error) {
@@ -32,7 +32,6 @@ function renderOrders() {
         return;
     }
 
-    // Сортировка по убыванию даты
     allOrders.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
 
     let html = `
@@ -88,7 +87,6 @@ function renderOrders() {
     html += `</tbody></table>`;
     container.innerHTML = html;
 
-    // Привязываем обработчики событий
     container.querySelectorAll('.btn-details').forEach(btn => {
         btn.addEventListener('click', () => showDetails(Number(btn.dataset.id)));
     });
@@ -100,8 +98,6 @@ function renderOrders() {
     });
 }
 
-// --- МОДАЛЬНЫЕ ОКНА ---
-
 const overlay = document.getElementById('modalOverlay');
 const modalContent = document.getElementById('modalContent');
 
@@ -112,7 +108,6 @@ function closeModal() {
     modalContent.innerHTML = '';
 }
 
-// 1. Подробнее
 function showDetails(orderId) {
     const order = allOrders.find(o => o.id === orderId);
     if (!order) return;
@@ -148,7 +143,6 @@ function showDetails(orderId) {
     document.getElementById('btnOk').addEventListener('click', closeModal);
 }
 
-// 2. Редактирование
 function showEdit(orderId) {
     const order = allOrders.find(o => o.id === orderId);
     if (!order) return;
@@ -255,7 +249,6 @@ function showEdit(orderId) {
     });
 }
 
-// 3. Удаление
 function showDelete(orderId) {
     const order = allOrders.find(o => o.id === orderId);
     if (!order) return;
@@ -290,7 +283,6 @@ function showDelete(orderId) {
     });
 }
 
-// Вспомогательная функция для показа уведомлений
 function showToast(message) {
     const toast = document.createElement('div');
     toast.className = 'notification';

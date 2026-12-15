@@ -1,5 +1,4 @@
 const API_URL = 'https://amd.dedyn.io:15243/labs/api/dishes';
-// ЗАМЕНИТЕ на свой ключ из СДО!
 const API_KEY = 'SUPER_KEY';
 
 let dishes = [];
